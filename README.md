@@ -90,6 +90,7 @@ Multi-provider request gateway: explicit/round-robin/fallback routing, jittered 
 | Safe agent access to financial data | [MCP Financial Server](https://github.com/AshC2004/mcp-financial-server) · [Semantic SQL MCP](https://github.com/AshC2004/semantic-sql-mcp) (RLS, AST-validated queries) |
 | Conversational backends at user scale | [Conversation API](https://github.com/AshC2004/conversation-api) (SSE, rate limits, cost accounting) |
 | Reliable multi-provider LLM infrastructure | [LLM Gateway](https://github.com/AshC2004/llm-gateway) (routing, retries, per-request cost) |
+| Multi-tenant customer data with agent assist | [fin-crm](https://github.com/AshC2004/fin-crm) (Postgres RLS backstop, groundedness-gated drafts, full audit trail) |
 
 *All repos: personal time, personal code — no proprietary systems, data, or architecture.*
 
