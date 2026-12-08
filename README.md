@@ -30,7 +30,7 @@ Nine-service quick-commerce platform: five-model demand forecasting with rolling
 <td width="50%" valign="top">
 
 ### 📏 [LLM Eval Harness](https://github.com/AshC2004/llm-eval-harness)
-Groundedness scoring and per-sentence hallucination detection for RAG/agent outputs, with cross-run regression tracking. Offline, deterministic, CI-gated — the tool I run on everything else here.
+Groundedness scoring and per-sentence hallucination detection for RAG/agent outputs, with cross-run regression tracking. Offline, deterministic, CI-gated. Measured on 40 labeled drafts: 100% separation of grounded vs fabricated text (cross-scorer study in-repo).
 `Python` `TF-IDF` `CLI` · **72 tests**
 
 </td>
@@ -55,8 +55,8 @@ Multi-provider request gateway: explicit/round-robin/fallback routing, jittered 
 <td width="50%" valign="top">
 
 ### 🛡 [fin-crm](https://github.com/AshC2004/fin-crm)
-Fintech CRM where Postgres RLS — not application code — is the authorization backstop, and the AI agent layer cannot serve a hallucination: drafts are groundedness-gated and every decision audited. Ships its own **MCP server** so agents use the same gated door as humans.
-`FastAPI` `PostgreSQL RLS` `FastMCP` `JWT` · **31 tests**
+Fintech CRM where Postgres RLS — not application code — is the authorization backstop, and the AI agent layer cannot serve a hallucination: gate threshold **chosen by benchmark** (100% grounded recall, 0/20 fabrications served on 40 labeled pairs), every decision audited. Ships its own **MCP server**; [live demo transcript](https://github.com/AshC2004/fin-crm/blob/main/docs/demo-transcript.txt) in-repo.
+`FastAPI` `PostgreSQL RLS` `FastMCP` `JWT` · **32 tests**
 
 </td>
 <td width="50%" valign="top">
@@ -167,7 +167,7 @@ Backend   FastAPI · Supabase · PostgreSQL · SSE · REST · Docker Compose
 
 <div align="center">
 
-**419 automated tests across the portfolio** · every flagship repo CI-gated · every benchmark regenerable with one command
+**420 automated tests across the portfolio** · every flagship repo CI-gated · every benchmark regenerable with one command
 
 </div>
 
