@@ -51,12 +51,55 @@ Multi-provider request gateway: explicit/round-robin/fallback routing, jittered 
 
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🛡 [fin-crm](https://github.com/AshC2004/fin-crm)
+Fintech CRM where Postgres RLS — not application code — is the authorization backstop, and the AI agent layer cannot serve a hallucination: drafts are groundedness-gated and every decision audited. Ships its own **MCP server** so agents use the same gated door as humans.
+`FastAPI` `PostgreSQL RLS` `FastMCP` `JWT` · **31 tests**
+
+</td>
+<td width="50%" valign="top">
+
+### 🔗 One design, many repos
+Same discipline everywhere: evaluation before serving, least-privilege data access, typed tool contracts. Each repo stands alone — the map shows shared patterns, not runtime coupling.
+
+</td>
+</tr>
 </table>
+
+```mermaid
+flowchart LR
+    subgraph serving["Serving"]
+        GW["LLM Gateway<br/>routing - retries - cost"]
+        CONV["Conversation API<br/>SSE - rate limits"]
+        DOC["Document Intelligence<br/>RAG + attribution"]
+    end
+    subgraph trust["Trust & access"]
+        EVAL["LLM Eval Harness<br/>groundedness - regression"]
+        SEM["Semantic SQL MCP<br/>RLS - AST-validated SQL"]
+        CRM["fin-crm<br/>RLS - gated drafts - audit"]
+    end
+    subgraph agents["Agent surface (MCP)"]
+        CRMMCP["fin-crm MCP<br/>5 typed tools"]
+        TOOLS["financial - data-contract<br/>job-tracker - expense - reddit"]
+    end
+    CRMMCP == "wired: JWT + gated API" ==> CRM
+    CONV -. "pattern: routing" .-> GW
+    DOC -. "pattern: cost + retries" .-> GW
+    DOC -. "pattern: groundedness" .-> EVAL
+    CRM -. "pattern: serve-time gate" .-> EVAL
+    SEM -. "pattern: RLS backstop" .-> CRM
+    TOOLS -. "pattern: typed contracts" .-> SEM
+```
+
+*Bold edge = wired today (fin-crm MCP calls the fin-crm API). Dashed edges = shared design patterns, not runtime calls — every repo works standalone.*
 
 ## 🧰 The MCP Shelf — tools agents can call
 
 | Server | What it gives an agent |
 |---|---|
+| [**fin-crm**](https://github.com/AshC2004/fin-crm) | Own customers CRUD + groundedness-gated outreach drafts — RLS and audit enforced server-side, no bypass path |
 | [**financial-server**](https://github.com/AshC2004/mcp-financial-server) | Company profiles, financial reports, prices, analyst ratings over Supabase Postgres |
 | [**data-contract MCP**](https://github.com/AshC2004/MCP) | Schema-change impact analysis — trace a column change through downstream consumers |
 | [**job-tracker**](https://github.com/AshC2004/job-tracker-mcp-server) | Hiring pipeline with validated stage transitions and follow-up reminders |
@@ -124,7 +167,7 @@ Backend   FastAPI · Supabase · PostgreSQL · SSE · REST · Docker Compose
 
 <div align="center">
 
-**388 automated tests across the portfolio** · every flagship repo CI-gated · every benchmark regenerable with one command
+**419 automated tests across the portfolio** · every flagship repo CI-gated · every benchmark regenerable with one command
 
 </div>
 
@@ -133,7 +176,7 @@ Backend   FastAPI · Supabase · PostgreSQL · SSE · REST · Docker Compose
 ## 🎯 Currently
 
 - 🎓 B.E. AI & Data Science @ NMIT Bangalore — 8.5 CGPA, Class of 2026
-- 🔬 Building: retrieval evaluation tooling and agent-safe data access layers
+- 🔬 Building: serve-time groundedness gates (fin-crm) and agent-safe data access layers
 - 📜 Deep Learning Specialization (Coursera) · Bloomberg Technology Program
 - 🏛 VP @ AUGMENTiX (AI & DS society) · Secretary @ IEEE CIS
 
